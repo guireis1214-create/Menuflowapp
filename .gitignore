@@ -1,0 +1,11 @@
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+backend/menuflow.db
+backend/__pycache__/
+backend/.pytest_cache/
+backend/tests/__pycache__/
