@@ -6,6 +6,8 @@ class AppConfig {
   /// Dá para trocar na hora de rodar:  flutter run --dart-define=API_URL=https://meu-app.onrender.com
   static const String _apiFromEnv = String.fromEnvironment('API_URL');
 
+  static const String _renderUrl = 'https://menuflow-b30n.onrender.com';
+
   static String get apiUrl {
     if (_apiFromEnv.isNotEmpty) return _apiFromEnv.replaceAll(RegExp(r'/+$'), '');
     if (kIsWeb) {
@@ -15,8 +17,9 @@ class AppConfig {
       // Publicado junto com o backend (mesmo endereço): usa a própria origem.
       return (isLocal && b.port != 8000) ? 'http://localhost:8000' : b.origin;
     }
-    // Emulador Android enxerga o PC pelo IP 10.0.2.2
-    return 'http://10.0.2.2:8000';
+    // APK / celular real: usa o backend publicado no Render.
+    // (Para testar no emulador com a API local: --dart-define=API_URL=http://10.0.2.2:8000)
+    return _renderUrl;
   }
 }
 

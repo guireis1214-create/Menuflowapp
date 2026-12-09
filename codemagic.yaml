@@ -7,7 +7,7 @@ workflows:
       flutter: stable
       vars:
         # Endereço do backend publicado (Render). Sem isso o APK tenta http://10.0.2.2:8000 e não conecta no celular.
-        API_URL: "https://COLE-O-ENDERECO-DO-SEU-BACKEND.onrender.com"
+        API_URL: "https://menuflow-b30n.onrender.com/"
     scripts:
       - name: Instalar dependencias
         script: flutter pub get

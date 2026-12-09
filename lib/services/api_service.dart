@@ -40,7 +40,7 @@ class ApiService {
 
     http.Response res;
     try {
-      res = await http.Response.fromStream(await client.send(req).timeout(const Duration(seconds: 30)));
+      res = await http.Response.fromStream(await client.send(req).timeout(const Duration(seconds: 60)));
     } catch (_) {
       throw ApiException('Sem conexão com o servidor. Confira a internet e se a API está no ar.');
     }
